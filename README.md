@@ -3,28 +3,32 @@
 **AI-Powered Disaster Relief Coordination System**
 A cutting-edge platform built to streamline disaster response through intelligent mapping, instant alerts, automated damage assessment, and secure coordination. Real-time coordination between victims, volunteers, and authorities via live mapping (Leaflet.js) and secure communication.
 
-**By : Team Synergy**
----
+## **By : Team Synergy**
 
 ## 🚀 Key Features
 
 ### ✅ Real-Time Disaster Mapping
+
 - Interactive live maps powered by **Leaflet.js**
 - Visualize affected zones, resource locations, and volunteer positions
 
 ### ✅ AI-Powered Evacuation Plans
+
 - Personalized, adaptive evacuation routes using AI
 - Considers live terrain, road status, and infrastructural data
 
 ### ✅ Instant Multi-Channel Alerts
+
 - Emergency SMS alerts via **Twilio**
 - Email updates and in-app notifications
 
 ### ✅ Automated Damage Assessment
+
 - Analyzes satellite & social media data post-disaster
 - Generates real-time damage and impact reports using AI/ML
 
 ### ✅ Secure Coordination Platform
+
 - Match victims with volunteers using smart filters
 - Role-based access with **Clerk** authentication
 
@@ -35,12 +39,14 @@ A cutting-edge platform built to streamline disaster response through intelligen
 ### 1️⃣ Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/your-username/rescueconnect-ai.git
+git clone https://github.com/wajiddaudtamboli/RakshaMitra-AI.git
+cd RakshaMitra-AI
 npm install
 ```
 
 2️⃣ Configure Environment Variables
 Create a `.env.local` file in the root directory and add the following:
+
 ```bash
 # Database Configuration (Required)
 DATABASE_URL=postgresql://username:password@host:5432/database_name
@@ -63,11 +69,13 @@ NODEMAILER_PASSWORD=your_app_password
 ```
 
 3️⃣ Initialize Database
+
 ```bash
 npm run init-db
 ```
 
 4️⃣ Run Locally
+
 ```bash
 npm run dev
 # OR for complete setup:
@@ -75,26 +83,77 @@ npm run setup
 ```
 
 5️⃣ Access Application
+
 ```bash
 Visit: http://localhost:3000
 ```
 
+---
+
+## 🚀 Deployment
+
+### 🌐 Production Deployment
+
+This project is configured for deployment across multiple platforms:
+
+- **Frontend (Next.js)**: [Vercel](https://vercel.com) - Zero config deployment
+- **Backend (Express.js)**: [Render](https://render.com) - Web service deployment
+- **Database (PostgreSQL)**: [NeonDB](https://neon.tech) - Serverless PostgreSQL
+
+### 📋 Quick Deploy
+
+1. **Push to GitHub:**
+
+   ```bash
+   git add .
+   git commit -m "Initial deployment setup"
+   git push origin main
+   ```
+
+2. **Deploy Frontend (Vercel):**
+
+   - Connect GitHub repo to Vercel
+   - Add environment variables
+   - Auto-deploy on push
+
+3. **Deploy Backend (Render):**
+
+   - Create Web Service on Render
+   - Link GitHub repository
+   - Configure environment variables
+
+4. **Setup Database (NeonDB):**
+   - Create PostgreSQL database
+   - Update connection strings
+   - Initialize schema
+
+### 📖 Detailed Deployment Guide
+
+For complete deployment instructions, see: **[DEPLOYMENT.md](./DEPLOYMENT.md)**
+
+---
+
 ## 🚀 Tech Stack
 
 ### 🖥️ Frontend
+
 - **Next.js** – React-based framework for SSR & SSG
 - **Tailwind CSS** – Utility-first CSS framework for rapid UI development
 - **Framer Motion** – Smooth and powerful animations for React
+- **Lucide React** – Beautiful & consistent icon toolkit
 
 ### 🔧 Backend
+
 - **Express.js** – Minimal and flexible Node.js web application framework
 - **PostgreSQL** – Powerful, open-source relational database
 - **NeonDB** – Serverless PostgreSQL database with autoscaling and branching support
 
 ### 🔐 Authentication
+
 - **JWT (JSON Web Tokens)** – For stateless and secure authentication
 
 ### 📡 APIs & Integrations
+
 - **Cloudinary** – Image storage and transformation
 - **Twilio** – SMS notification system
 - **Nodemailer** – For email services
@@ -105,6 +164,7 @@ Visit: http://localhost:3000
 ## 🔧 Backend Status & Recent Improvements
 
 ### ✅ **Fixed Issues**
+
 - **Database Connection**: Standardized PostgreSQL connection pooling across all API routes
 - **API Endpoints**: Fixed missing `/api/volunteers` endpoint (was causing 404 errors)
 - **Request Processing**: Improved `/api/requests` with consistent database handling
@@ -112,18 +172,21 @@ Visit: http://localhost:3000
 - **Code Quality**: Removed syntax errors and improved error handling
 
 ### ✅ **Database Schema**
+
 - Complete schema with users, staff, volunteers, requests, disasters, alerts tables
 - Proper indexing for optimal performance
 - Foreign key constraints for data integrity
 - Sample data included for immediate testing
 
 ### ✅ **Development Tools**
+
 - Automated database initialization: `npm run init-db`
 - Complete setup command: `npm run setup`
 - Environment template provided
 - Comprehensive error handling and logging
 
 ### 🔄 **API Endpoints Status**
+
 - ✅ `GET/POST /api/volunteers` - Volunteer management
 - ✅ `GET /api/requests` - Emergency requests
 - ✅ `POST /api/alerts` - Multi-channel emergency alerts
@@ -132,7 +195,9 @@ Visit: http://localhost:3000
 - ✅ `POST /api/staff/requests` - Request submission
 
 ### 🚀 **Ready for Hackathon Demo**
+
 The backend is now fully functional and ready for presentation with:
+
 - Real-time disaster tracking
 - Volunteer coordination system
 - Emergency alert distribution
@@ -148,47 +213,87 @@ The backend is now fully functional and ready for presentation with:
 To enable automatic WhatsApp message sending, you need to set up CallMeBot API:
 
 #### Step 1: Get CallMeBot API Key
+
 1. Add CallMeBot to your WhatsApp contacts: `+34 644 59 71 67`
 2. Send a WhatsApp message to CallMeBot with the text: `I allow callmebot to send me messages`
 3. You'll receive a reply with your API key
 
 #### Step 2: Add API Key to Environment
+
 Add to your `.env.local` file:
+
 ```
 CALLMEBOT_API_KEY=your_api_key_here
 ```
 
 #### Step 3: Test the Integration
+
 The system will automatically send WhatsApp messages when configured properly.
 
 ### Manual WhatsApp (Current Implementation)
+
 - Click on the WhatsApp links in the alert success message
 - This opens WhatsApp Web with pre-filled message
 - Click "Send" to deliver the message
 
 ### Alternative: WhatsApp Business API
+
 For production use, consider WhatsApp Business API for more reliable delivery.
 
 ---
 
-🤝 Contributing
-# 1. Fork the repository
-# (Click the "Fork" button on the top right of the GitHub page)
+## 🤝 Contributing
 
-# 2. Clone your fork locally
-git clone https://github.com/your-username/project-name.git
-cd project-name
+### 1. Fork the repository
 
-# 3. Create a new branch for your feature
+(Click the "Fork" button on the top right of the GitHub page)
+
+### 2. Clone your fork locally
+
+```bash
+git clone https://github.com/your-username/RakshaMitra-AI.git
+cd RakshaMitra-AI
+```
+
+### 3. Create a new branch for your feature
+
+```bash
 git checkout -b feature-name
+```
 
-# 4. Make your changes and commit
+### 4. Make your changes and commit
+
+```bash
 git add .
 git commit -m "Add feature"
+```
 
-# 5. Push to your forked repository
+### 5. Push to your forked repository
+
+```bash
 git push origin feature-name
+```
+
+### 6. Create a Pull Request
+
+Submit a pull request to the main repository
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🆘 Support
+
+- **Documentation**: [DEPLOYMENT.md](./DEPLOYMENT.md)
+- **Issues**: [GitHub Issues](https://github.com/wajiddaudtamboli/RakshaMitra-AI/issues)
+- **Email**: support@rakshamitra.ai
 
 ---
 
 **By : Team Synergy**
+
+_Empowering Disaster Response Through Technology_ 🚀

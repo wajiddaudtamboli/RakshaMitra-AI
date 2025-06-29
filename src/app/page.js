@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import Footer from './components/Footer';
 
 export default function HomePage() {
   const [isHovered, setIsHovered] = useState(false);
@@ -432,6 +433,9 @@ export default function HomePage() {
           )}
         </AnimatePresence>
       </motion.button> */}
+
+      {/* Footer Component */}
+      <Footer />
     </div>
   );
 }
