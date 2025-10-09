@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "builds": [{ "src": "package.json", "use": "@vercel/next" }],
   "functions": { "api/**/*.js": { "maxDuration": 10 } },
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api/$1" }]
 }
