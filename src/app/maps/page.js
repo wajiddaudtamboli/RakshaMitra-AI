@@ -3,10 +3,13 @@
 import { motion } from 'framer-motion';
 import { FiActivity, FiZoomIn, FiZoomOut } from 'react-icons/fi';
 import { useState, useEffect, useRef } from 'react';
-import dynamic from 'next/dynamic';
+import dynamicImport from 'next/dynamic';
+
+// Force dynamic rendering to prevent SSR issues
+export const dynamic = 'force-dynamic';
 
 // Dynamically import DisasterMap to prevent SSR issues
-const DisasterMap = dynamic(() => import('../components/DisasterMap'), {
+const DisasterMap = dynamicImport(() => import('../components/DisasterMap'), {
   ssr: false, // Disable server-side rendering
   loading: () => <p className="text-gray-600 text-center">Loading map...</p>,
 });
@@ -20,11 +23,17 @@ export default function MapsPage() {
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [userLocation, setUserLocation] = useState(null);
   const [locationError, setLocationError] = useState(null);
+  const [isClient, setIsClient] = useState(false);
   const mapRef = useRef(null); // Reference to the Leaflet map
+
+  // Ensure we're on the client side
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // Fetch user's location
   useEffect(() => {
-    if (navigator.geolocation) {
+    if (typeof window !== 'undefined' && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
@@ -164,6 +173,11 @@ export default function MapsPage() {
       mapRef.current.zoomOut();
     }
   };
+
+  // Don't render anything until client-side hydration is complete
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4">

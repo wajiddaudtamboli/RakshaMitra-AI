@@ -80,20 +80,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-green-200/20 via-emerald-200/20 to-teal-200/20 animate-gradient-xy"></div>
       </motion.div>
 
-      {/* Navigation Bar */}
-      <nav className="relative z-10 py-6 px-4 sm:px-8 flex justify-between items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center"        >
-          <div className="bg-green-600 w-10 h-10 rounded-lg flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>          <span className="ml-3 text-xl font-bold text-gray-800">RakshaMitra AI</span>
-        </motion.div>
-      </nav>
+      {/* Remove duplicate navbar - now handled by Navbar component in layout.js */}
 
       {/* Main Content */}
       <main className="relative z-10 flex flex-col items-center justify-center min-h-[80vh] px-4 py-12">
@@ -131,7 +118,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-10"
+            className="text-lg md:text-xl text-gray-800 max-w-2xl mx-auto mb-10 font-medium"
           >
             A decentralized platform for real-time emergency coordination, rescue requests, and volunteer deployment during natural or man-made disasters.
           </motion.p>          <motion.div

@@ -5,6 +5,9 @@ import { FiActivity, FiSend, FiUsers, FiPlus, FiMapPin } from 'react-icons/fi';
 import { useState, useEffect, useRef } from 'react';
 import { getNearestCity } from '../utils/cities';
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 export default function LiveChatPage() {
   const [userLocation, setUserLocation] = useState({ city: null, lat: null, lon: null });
   const [permissionRequested, setPermissionRequested] = useState(false);
@@ -225,7 +228,7 @@ export default function LiveChatPage() {
               </div>
             ))
           ) : (
-            <div className="text-gray-500">No users online</div>
+            <div className="text-gray-700">No users online</div>
           )}
         </div>
       </div>
@@ -248,7 +251,7 @@ export default function LiveChatPage() {
               >
                 <div className="text-sm font-semibold">{msg.username}</div>
                 <div>{msg.text}</div>
-                <div className="text-xs text-gray-400 mt-1">{msg.timestamp}</div>
+                <div className="text-xs text-gray-600 mt-1">{msg.timestamp}</div>
               </div>
             </div>
           ))}

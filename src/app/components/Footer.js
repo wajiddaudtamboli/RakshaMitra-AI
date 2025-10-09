@@ -136,7 +136,7 @@ const Footer = () => {
                   <li key={index}>
                     <button
                       onClick={() => scrollToSection(link.href)}
-                      className="text-foreground hover:text-green-400 transition-colors duration-300 text-left hover:translate-x-1 transform transition-transform"
+                      className="text-foreground hover:text-green-400 transition-all duration-300 text-left hover:translate-x-1 transform"
                     >
                       {link.name}
                     </button>
@@ -153,7 +153,7 @@ const Footer = () => {
                   <li key={index}>
                     <button
                       onClick={() => scrollToSection(link.href)}
-                      className="text-foreground hover:text-green-400 transition-colors duration-300 text-left hover:translate-x-1 transform transition-transform"
+                      className="text-foreground hover:text-green-400 transition-all duration-300 text-left hover:translate-x-1 transform"
                     >
                       {link.name}
                     </button>
@@ -170,7 +170,7 @@ const Footer = () => {
                   <li key={index}>
                     <button
                       onClick={() => scrollToSection(link.href)}
-                      className="text-foreground hover:text-green-400 transition-colors duration-300 text-left flex items-center gap-2 hover:translate-x-1 transform transition-transform"
+                      className="text-foreground hover:text-green-400 transition-all duration-300 text-left flex items-center gap-2 hover:translate-x-1 transform"
                     >
                       {link.name === 'Emergency Guidelines' && <AlertTriangle className="h-4 w-4" />}
                       {link.name === 'Volunteer Training' && <Users className="h-4 w-4" />}

@@ -10,7 +10,6 @@ import {
   FiMap, 
   FiUsers, 
   FiMessageCircle, 
-  FiHelpCircle,
   FiLogIn,
   FiUserPlus,
   FiHome,
@@ -106,8 +105,8 @@ export default function Navbar() {
                 <FiShield className="w-8 h-8 text-green-600" />
                 <div className="absolute inset-0 bg-green-600/20 rounded-full blur-lg"></div>
               </div>
-              <span className="hidden sm:block">RakshaMitra AI</span>
-              <span className="block sm:hidden">RakshaMitra</span>
+              <span className="hidden sm:block text-gray-900">RakshaMitra AI</span>
+              <span className="block sm:hidden text-gray-900">RakshaMitra</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -121,7 +120,7 @@ export default function Navbar() {
                     className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                       isActive(item.href)
                         ? 'bg-green-50 text-green-700 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -188,7 +187,7 @@ export default function Navbar() {
                       className={`flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
                         isActive(item.href)
                           ? 'bg-green-50 text-green-700 border-l-4 border-green-500'
-                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                          : 'text-gray-700 hover:text-gray-900 hover:bg-gray-50'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -228,15 +227,15 @@ export default function Navbar() {
                   </div>
                   <div className="space-y-1 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Fire:</span>
+                      <span className="text-gray-700">Fire:</span>
                       <a href="tel:+91-101" className="text-red-600 font-semibold hover:underline">+91-101</a>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Police:</span>
+                      <span className="text-gray-700">Police:</span>
                       <a href="tel:+91-100" className="text-red-600 font-semibold hover:underline">+91-100</a>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Medical:</span>
+                      <span className="text-gray-700">Medical:</span>
                       <a href="tel:+91-108" className="text-red-600 font-semibold hover:underline">+91-108</a>
                     </div>
                   </div>

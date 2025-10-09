@@ -1,9 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { FiUser, FiLock, FiMail, FiPhone, FiAlertCircle } from 'react-icons/fi';
+
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -13,6 +16,12 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loginMethod, setLoginMethod] = useState('email'); // 'email' or 'phone'
+  const [isClient, setIsClient] = useState(false);
+
+  // Ensure we're on the client side
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // Validation functions
   const validateEmail = (email) => {
@@ -82,11 +91,11 @@ export default function LoginPage() {
         throw new Error("Server did not return valid JSON. See console for raw response.");
       }      if (!res.ok) throw new Error(data.message || 'Login failed');
 
-      // Store the token in localStorage if provided
-      if (data.token) {
+      // Store the token in localStorage if provided (client-side only)
+      if (data.token && typeof window !== 'undefined') {
         localStorage.setItem('token', data.token);
         console.log('Token stored in localStorage');
-      } else {
+      } else if (!data.token) {
         console.warn('No token received from server');
       }
 
@@ -97,6 +106,11 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   };
+
+  // Don't render anything until client-side hydration is complete
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-emerald-100 p-4">
@@ -252,7 +266,7 @@ export default function LoginPage() {
 
               {error && (
                 <motion.div 
-                  className="flex items-center p-3 bg-red-50 text-red-700 rounded-lg border border-red-200 text-gray-900 placeholder-gray-500"
+                  className="flex items-center p-3 bg-red-50 text-red-700 rounded-lg border border-red-200"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                 >
@@ -291,7 +305,7 @@ export default function LoginPage() {
                   <div className="w-full border-t border-gray-300 text-gray-900 placeholder-gray-500"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                  <span className="px-2 bg-white text-gray-700">Or continue with</span>
                 </div>
               </div>
 

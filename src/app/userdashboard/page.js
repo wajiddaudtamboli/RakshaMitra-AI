@@ -8,6 +8,9 @@ import MapsPage from '../maps/page';
 import LiveChatPage from '../chat/page';
 import AIChatPage from '../ai/page';
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 // Create a Location Context
 const LocationContext = createContext({
   location: { latitude: null, longitude: null },
@@ -464,7 +467,7 @@ function RequestPage() {
               <div key={step} className="flex flex-col items-center flex-1">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                    step <= activeStep ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-500'
+                    step <= activeStep ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-700'
                   }`}
                 >
                   {step}
@@ -627,7 +630,7 @@ function RequestPage() {
                   Use My Location
                 </motion.button>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-gray-700">
                   Enter your location coordinates or use the button above to auto-detect. Example: New York City is approximately 40.7128, -74.0060.
                 </p>
 
@@ -667,7 +670,7 @@ function RequestPage() {
                       </motion.button>
                     </motion.div>
                   )}
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2 text-sm text-gray-700">
                     Upload an image to provide more context (e.g., damage photos). Max size: 5MB. Formats: JPEG, PNG, GIF.
                   </p>
                 </div>
@@ -1015,7 +1018,7 @@ useEffect(() => {
               <span className="ml-2 text-gray-700">💬 WhatsApp Links (Auto-generated)</span>
             </label>
           </div>
-          <p className="text-xs text-gray-500 mt-2">
+          <p className="text-xs text-gray-700 mt-2">
             WhatsApp links will be generated for manual sending - click the links that appear after sending the alert.
           </p>
         </div>
