@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server';
-import pool from '../../../../lib/db';
+import db from '../../../../lib/db';
 
 export async function GET() {
   try {
-    const client = await pool.connect();
-
     const query = `
       SELECT id, name, contact, type, urgency, description, latitude, longitude, status, created_at, image_url
       FROM requests
       WHERE status = 'pending' OR urgency = 'Critical'
       ORDER BY created_at DESC, urgency DESC;
     `;
-    const result = await client.query(query);
-    client.release();
+    const result = await db.query(query);
 
     return NextResponse.json(
       {

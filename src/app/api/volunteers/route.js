@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
-import pool from "../../../../lib/db";
+import db from "../../../../lib/db";
 
 export async function GET(req) {
   try {
-    const client = await pool.connect();
-      const query = `
+    const query = `
       SELECT id, name, contact, skills, location, availability, status, created_at
       FROM volunteers 
       WHERE status IN ('active', 'verified')
       ORDER BY created_at DESC
     `;
     
-    const result = await client.query(query);
-    client.release();
+    const result = await db.query(query);
 
     return NextResponse.json(
       { 
@@ -53,23 +51,18 @@ export async function POST(req) {
       );
     }
 
-    const client = await pool.connect();
-    
     const insertQuery = `
       INSERT INTO volunteers (name, contact, skills, location, availability, status)
-      VALUES ($1, $2, $3, $4, $5, 'active')
-      RETURNING *;
+      VALUES (?, ?, ?, ?, ?, 'active')
     `;
     
     const values = [name, contact, skills || null, location || null, availability];
-    const result = await client.query(insertQuery, values);
-    
-    client.release();
+    const result = await db.query(insertQuery, values);
 
     return NextResponse.json(
       {
         message: "Volunteer registered successfully.",
-        volunteer: result.rows[0]
+        volunteer: { id: result.lastInsertRowid, name, contact, skills, location, availability, status: 'active' }
       },
       { status: 201 }
     );
