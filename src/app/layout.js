@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import 'leaflet/dist/leaflet.css';
 import "./globals.css";
+import Navbar from "./components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,10 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable}`}
         suppressHydrationWarning={true}
       >
-        {children}
+        <Navbar />
+        <main className="min-h-screen">
+          {children}
+        </main>
         {/* Elfsight AI Chatbot Widget */}
         <div className="elfsight-app-5475df7f-ebe2-4aa0-844d-9e0be67f992a" data-elfsight-app-lazy></div>
       </body>

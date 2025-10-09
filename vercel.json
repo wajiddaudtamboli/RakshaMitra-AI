@@ -1,5 +1,7 @@
 {
   "version": 2,
-  "functions": { "api/**/*.js": { "maxDuration": 10 } },
+  "functions": { 
+    "src/app/api/**/route.js": { "maxDuration": 10 }
+  },
   "rewrites": [{ "source": "/api/(.*)", "destination": "/api/$1" }]
 }
